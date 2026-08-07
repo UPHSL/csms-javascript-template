@@ -1,10 +1,11 @@
 import { createApp } from "./app.js";
-
-const host = "127.0.0.1";
-const port = 3000;
+import { serverConfig } from "./config/application.js";
 
 const app = createApp();
 
-app.listen(port, host, () => {
-  console.log(`CSMS Express starter running at http://${host}:${port}`);
+app.listen(serverConfig.port, serverConfig.host, () => {
+  console.log(
+    `CSMS JavaScript application running at ` +
+      `http://${serverConfig.host}:${serverConfig.port}`
+  );
 });
